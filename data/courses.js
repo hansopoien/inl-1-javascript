@@ -23,6 +23,5 @@ const courses = [
     imageUrl: "../assets/images/image.webp",
     price: 10,
     description: "Lär dig grunderna i JavaScript.",
-    ä,
   },
 ];
