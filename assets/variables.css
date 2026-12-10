@@ -1,0 +1,22 @@
+:root {
+  /* #region colors */
+  --color-background: #0a0b23;
+  --color-surface: #16162e;
+  --color-surface-hover: #242444;
+
+  --color-text: #e8e6f0;
+  --color-text-muted: #a9a6c5;
+
+  --color-primary: #ff5cba;
+  --color-primary-hover: #f03fa5;
+  --color-on-primary: #0a0b23;
+
+  --color-secondary: #b992ed;
+  --color-accent: #73e5ed;
+  --color-border: #bda2e8;
+
+  --color-success: #9ece6a;
+  --color-warning: #e0af68;
+  --color-error: #f7768e;
+  /* #endregion */
+}
