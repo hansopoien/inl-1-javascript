@@ -1,12 +1,10 @@
-const courses = coursesData;
-
 const createLi = (text) => {
   const li = document.createElement("li");
   li.textContent = text;
   return li;
 };
 
-const displayCourses = (isPopular) => {
+const displayCourses = (courses, isPopular) => {
   const ul = document.createElement("ul");
 
   courses.map((course) => {

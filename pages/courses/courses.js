@@ -1,7 +1,8 @@
 console.log("courses page");
 
 const initApp = () => {
-  const ul = displayCourses();
+  courses = coursesData;
+  const ul = displayCourses(courses);
   console.log(ul);
   document.body.appendChild(ul);
 };
