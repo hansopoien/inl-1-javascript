@@ -1,5 +1,5 @@
 const initApp = () => {
-  console.log("Hello world!");
+  console.log(courses[0]);
 };
 
 document.addEventListener("DOMContentLoaded", initApp);
