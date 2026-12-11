@@ -1,6 +1,6 @@
 const getFromStorage = (key) => {
   let items;
-  if (!localStorage.getItem()) {
+  if (!localStorage.getItem(key)) {
     items = [];
   } else {
     items = JSON.parse(localStorage.getItem(key));

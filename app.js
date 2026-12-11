@@ -1,7 +1,7 @@
 const initApp = () => {
-  const courses = coursesData;
-  const users = usersData;
-  initializeLocalStorage(courses, users);
+  initializeLocalStorage(coursesData, usersData);
+
+  const courses = getFromStorage("courses");
 
   const ul = displayCourses(courses, true);
   document.body.appendChild(ul);

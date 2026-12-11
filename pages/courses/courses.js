@@ -1,5 +1,5 @@
 const initApp = () => {
-  courses = coursesData;
+  courses = getFromStorage("courses");
   const ul = displayCourses(courses);
   document.body.appendChild(ul);
 };
