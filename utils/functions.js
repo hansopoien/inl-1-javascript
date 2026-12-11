@@ -1,3 +1,29 @@
+const getFromStorage = (key) => {
+  let items;
+  if (!localStorage.getItem()) {
+    items = [];
+  } else {
+    items = JSON.parse(localStorage.getItem(key));
+  }
+  return items;
+};
+
+const addToStorage = (item, key) => {
+  const items = getFromStorage(key);
+  items.push(item);
+  localStorage.setItem(key, JSON.stringify(items));
+};
+
+const initializeLocalStorage = (coursesData, usersData) => {
+  if (localStorage.getItem("courses") === null) {
+    localStorage.setItem("courses", JSON.stringify(coursesData));
+  }
+
+  if (localStorage.getItem("users") === null) {
+    localStorage.setItem("users", JSON.stringify(usersData));
+  }
+};
+
 const createList = (text) => {
   const li = document.createElement("li");
   li.textContent = text;
