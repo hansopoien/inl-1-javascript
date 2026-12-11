@@ -11,6 +11,20 @@ const createLink = (text, courseNumber) => {
   return link;
 };
 
+const getCourse = (courses, courseNumber) => {
+  const course = courses.find((course) => course.courseNumber === courseNumber);
+  return course;
+};
+
+const displayCourse = (course) => {
+  const ul = document.createElement("ul");
+  Object.entries(course).forEach(([key, value]) => {
+    const li = createList(`${key}: ${value}`);
+    ul.appendChild(li);
+  });
+  return ul;
+};
+
 const displayCourses = (courses, isPopular) => {
   const ul = document.createElement("ul");
 
