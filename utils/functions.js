@@ -131,8 +131,8 @@ const createLoginForm = () => {
       ? `Inloggad som ${user.name}`
       : "Du är inte inloggad.";
 
-    if (user !== null) form.hidden;
-    if (user === null) logoutButton.hidden;
+    form.hidden = user !== null;
+    logoutButton.hidden = user === null;
   };
 
   form.addEventListener("submit", (e) => {
