@@ -8,3 +8,7 @@ body {
 a {
   color: var(--color-primary);
 }
+
+form > label {
+  display: block;
+}
