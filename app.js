@@ -3,21 +3,19 @@ const initApp = () => {
 
   const courses = getFromStorage("courses");
 
-  const ul = displayCourses(courses, true);
-  document.body.appendChild(ul);
+  const ul = document.querySelector("ul");
 
-  const user = getCurrentUser();
-  console.log(user);
+  courses.forEach((course) => {
+    if (course.popular) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.innerText = course.title;
+      a.href = `/pages/course/course.html?courseNumber=${course.courseNumber}`;
 
-  // if (login("erik@example.com", "abc002")) {
-  //   console.log(`Du är nu inloggad ${user.name}!`);
-  // } else {
-  //   console.log("Fel e-post eller lösenord.");
-  // }
-
-  // logout();
-
-  document.body.appendChild(createLoginForm());
+      li.appendChild(a);
+      ul.appendChild(li);
+    }
+  });
 };
 
 document.addEventListener("DOMContentLoaded", initApp);
