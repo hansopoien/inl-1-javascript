@@ -9,18 +9,32 @@
     <title>WestCoast Education | Login</title>
   </head>
   <body>
-    <h1>Login</h1>
-    <a href="../../index.html">Hem</a>
-    <form action="">
-      <label>Email</label>
-      <input type="text" placeholder="hej" autocomplete="username" />
-      <label>Lösenord</label>
-      <input
-        type="password"
-        placeholder="Lösenord"
-        autocomplete="current-password"
-      />
-      <button type="submit">knapp</button>
-    </form>
+    <header>
+      <h1>Login</h1>
+      <nav>
+        <a href="../../index.html">Hem</a>
+      </nav>
+    </header>
+    <main>
+      <h2></h2>
+      <form action="">
+        <label>Email</label>
+        <input
+          id="email"
+          type="text"
+          placeholder="hej"
+          autocomplete="username"
+        />
+        <label>Lösenord</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="Lösenord"
+          autocomplete="current-password"
+        />
+        <button id="login" type="submit">Logga in</button>
+      </form>
+      <button id="logout">Logga ut</button>
+    </main>
   </body>
 </html>
