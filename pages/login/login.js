@@ -1,49 +1,45 @@
 const initApp = () => {
   const h2 = document.querySelector("h2");
   const form = document.querySelector("form");
-  const inputEmail = document.querySelector("#email");
-  const inputPassword = document.querySelector("#password");
-  const buttonLogin = document.querySelector("#login");
   const buttonLogout = document.querySelector("#logout");
-  let user;
 
-  const determineElementContent = () => {
-    const currentUserEmail = localStorage.getItem("currentUserEmail");
-    if (currentUserEmail) {
-      h2.innerText = `Hej ${user.name}!`;
-    } else {
-      h2.innerText = "Logga in";
-    }
-    buttonLogout.hidden = !currentUserEmail;
-    form.hidden = currentUserEmail;
+  const getUsers = () => JSON.parse(localStorage.getItem("users") ?? "[]");
+
+  const currentUserEmail = localStorage.getItem("currentUserEmail");
+  let user = getUsers().find((user) => user.email === currentUserEmail);
+  const updateView = () => {
+    h2.textContent = user ? `Hej ${user.name}!` : "Logga in";
+    form.hidden = user;
+    buttonLogout.hidden = !user;
   };
 
-  determineElementContent();
-
-  buttonLogin.addEventListener("click", (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    let users;
-    if (!localStorage.getItem("users")) {
-      users = [];
-    } else {
-      users = JSON.parse(localStorage.getItem("users"));
-    }
-    user = users.find((user) => {
-      return (
-        user.email === inputEmail.value && user.password === inputPassword.value
-      );
-    });
+    const formData = Object.fromEntries(new FormData(form));
 
-    if (!user) return;
+    const matchingUser = getUsers().find(
+      (user) =>
+        user.email === formData.email && user.password === formData.password,
+    );
+
+    if (!matchingUser) {
+      h2.textContent = "Fel e-postadress eller lösenord";
+      return;
+    }
+
+    user = matchingUser;
     localStorage.setItem("currentUserEmail", user.email);
-    determineElementContent();
+    form.reset();
+    updateView();
   });
 
   buttonLogout.addEventListener("click", () => {
     localStorage.removeItem("currentUserEmail");
-    user = false;
-    determineElementContent();
+    user = undefined;
+    updateView();
   });
+
+  updateView();
 };
 
 document.addEventListener("DOMContentLoaded", initApp);
