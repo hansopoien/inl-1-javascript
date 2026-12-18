@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../assets/stylesheet.css" />
+    <script src="./admin.js" defer></script>
+    <title>WestCoast Education | Admin</title>
+  </head>
+  <body>
+    <header>
+      <h1>Admin</h1>
+      <nav>
+        <a href="../../index.html">Hem</a>
+      </nav>
+    </header>
+    <main>
+      <form action="">
+        <label>Kurstitel</label>
+        <input
+          required
+          name="title"
+          type="text"
+          placeholder="Kursens titel"
+          autocomplete="off"
+        />
+        <label>Kursnummer</label>
+        <input
+          required
+          name="number"
+          type="text"
+          placeholder="Kursnummer"
+          autocomplete="off"
+        />
+        <label>Antal kursdagar</label>
+        <input
+          required
+          name="duration"
+          type="number"
+          placeholder="Antal dagar kursen är"
+          autocomplete="off"
+        />
+        <label>Kurskostnad</label>
+        <input
+          required
+          name="price"
+          type="number"
+          placeholder="Kostnad för kursen"
+          autocomplete="off"
+        />
+        <button type="submit">Lägg till kurs</button>
+      </form>
+    </main>
+  </body>
+</html>
