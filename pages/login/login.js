@@ -2,6 +2,7 @@ const initApp = () => {
   const h2 = document.querySelector("h2");
   const form = document.querySelector("form");
   const buttonLogout = document.querySelector("#logout");
+  const linkNewAccount = document.querySelector("#new-account");
 
   const currentUserEmail = localStorage.getItem("currentUserEmail");
 
@@ -13,6 +14,7 @@ const initApp = () => {
     h2.textContent = user ? `Hej ${user.name}!` : "Logga in";
     form.hidden = user;
     buttonLogout.hidden = !user;
+    linkNewAccount.hidden = user;
   };
 
   form.addEventListener("submit", (e) => {
