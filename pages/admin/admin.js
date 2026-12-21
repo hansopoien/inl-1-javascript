@@ -13,19 +13,18 @@ const initApp = () => {
 
     const courses = JSON.parse(localStorage.getItem("courses") ?? "[]");
 
-    if (courses.some((course) => course.courseNumber === courseNumber)) {
-      alert(`Kursnumret: (${courseNumber}) används redan.`);
-    } else {
-      courses.push({
-        title: title,
-        courseNumber: courseNumber,
-        durationDays: durationDays,
-        price: price,
-      });
+    if (courses.some((course) => course.courseNumber === courseNumber))
+      return alert(`Kursnumret: (${courseNumber}) används redan.`);
 
-      localStorage.setItem("courses", JSON.stringify(courses));
-      form.reset();
-    }
+    courses.push({
+      title: title,
+      courseNumber: courseNumber,
+      durationDays: durationDays,
+      price: price,
+    });
+
+    localStorage.setItem("courses", JSON.stringify(courses));
+    form.reset();
   });
 };
 
