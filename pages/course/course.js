@@ -5,11 +5,19 @@ const initApp = () => {
   const users = JSON.parse(localStorage.getItem("users") ?? "[]");
   const currentUserEmail = localStorage.getItem("currentUserEmail") ?? "[]";
   const user = users.find((user) => user.email === currentUserEmail);
+  const enrolledCourseUsers = users.filter((user) =>
+    user.enrolledCourses?.includes(courseNumber),
+  );
 
   const h2 = document.querySelector("h2");
   const h3 = document.querySelector("h3");
-  const ul = document.querySelector("ul");
   const button = document.querySelector("button");
+
+  const handleList = (id, text) => {
+    const li = document.createElement("li");
+    li.innerText = text;
+    document.querySelector(`#${id}`).appendChild(li);
+  };
 
   const updateUI = () => {
     const isBooked =
@@ -32,9 +40,7 @@ const initApp = () => {
   h2.innerText = `Här har du kursen: ${course.title}!`;
 
   Object.entries(course).forEach(([key, value]) => {
-    const li = document.createElement("li");
-    li.innerText = `${key} ${value}`;
-    ul.appendChild(li);
+    handleList("course-data", `${key} ${value}`);
   });
 
   button.addEventListener("click", () => {
@@ -44,6 +50,11 @@ const initApp = () => {
     localStorage.setItem("users", JSON.stringify(users));
     updateUI();
   });
+
+  if (user.admin)
+    enrolledCourseUsers.forEach((user) => {
+      handleList("enrolled-course-users", `${user.name} ${user.email}`);
+    });
 };
 
 document.addEventListener("DOMContentLoaded", initApp);
