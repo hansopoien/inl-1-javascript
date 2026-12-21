@@ -15,7 +15,10 @@ const initApp = () => {
     const isBooked =
       user?.enrolledCourses?.includes(course.courseNumber) ?? false;
 
-    h3.hidden = !isBooked;
+    h3.hidden = !isBooked && user;
+    h3.innerText = !user
+      ? "Logga in för att boka kursen!"
+      : "Du är bokad på denna kurs!";
     button.hidden = !user || user.admin === true || isBooked;
   };
 
