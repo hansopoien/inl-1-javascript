@@ -19,7 +19,7 @@ const initApp = () => {
     h3.innerText = !user
       ? "Logga in för att boka kursen!"
       : "Du är bokad på denna kurs!";
-    button.hidden = !user || user.admin === true || isBooked;
+    button.hidden = !user || user.admin || isBooked;
   };
 
   if (!course) {
