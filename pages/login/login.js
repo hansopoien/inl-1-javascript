@@ -3,10 +3,12 @@ const initApp = () => {
   const form = document.querySelector("form");
   const buttonLogout = document.querySelector("#logout");
 
+  const currentUserEmail = localStorage.getItem("currentUserEmail");
+
   const getUsers = () => JSON.parse(localStorage.getItem("users") ?? "[]");
 
-  const currentUserEmail = localStorage.getItem("currentUserEmail");
   let user = getUsers().find((user) => user.email === currentUserEmail);
+
   const updateView = () => {
     h2.textContent = user ? `Hej ${user.name}!` : "Logga in";
     form.hidden = user;

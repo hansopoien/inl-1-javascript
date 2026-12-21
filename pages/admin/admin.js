@@ -13,13 +13,12 @@ const initApp = () => {
       return;
     }
 
-    courses.push(
-      formData.title,
-      formData.number,
-      formData.duration,
-      formData.price,
-      false,
-    );
+    courses.push({
+      title: formData.title,
+      courseNumber: formData.number,
+      durationDays: formData.duration,
+      price: formData.price,
+    });
 
     localStorage.setItem("courses", JSON.stringify(courses));
     form.reset();
