@@ -53,7 +53,10 @@ const initApp = () => {
 
   if (user.admin)
     enrolledCourseUsers.forEach((user) => {
-      handleList("enrolled-course-users", `${user.name} ${user.email}`);
+      handleList(
+        "enrolled-course-users",
+        `${user.name} ${user.email} ${user.mobileNumber} ${user.address.streetAddress} ${user.address.postalCode} ${user.address.city}`,
+      );
     });
 };
 

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../assets/stylesheet.css" />
+    <script src="newAccount.js" defer></script>
+    <title>WestCoast Education | New Account</title>
+  </head>
+  <body>
+    <header>
+      <h1>Nytt konto</h1>
+      <nav>
+        <a href="../../index.html">Hem</a>
+      </nav>
+    </header>
+    <main>
+      <h2></h2>
+      <form action="">
+        <label>Email</label>
+        <input
+          name="email"
+          type="text"
+          placeholder="email@example.com"
+          autocomplete="username"
+          required
+        />
+        <label>Lösenord</label>
+        <input
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          required
+        />
+        <label>Upprepa Lösenord</label>
+        <input
+          name="confirmPassword"
+          type="password"
+          autocomplete="new-password"
+          required
+        />
+        <label>Namn</label>
+        <input
+          name="name"
+          type="text"
+          placeholder="Anders Andersson"
+          autocomplete="name"
+          required
+        />
+        <label>Adress</label>
+        <input
+          name="streetAddress"
+          type="text"
+          placeholder="Bogatan 123"
+          autocomplete="street-address"
+          required
+        />
+        <label>Postnummer</label>
+        <input
+          name="postalCode"
+          type="text"
+          placeholder="12345"
+          autocomplete="postal-code"
+          required
+        />
+        <label>Ort</label>
+        <input
+          name="city"
+          type="text"
+          placeholder="Stad / Ort"
+          autocomplete="address-level2"
+          required
+        />
+        <label>Telefonnummer (Mobil)</label>
+        <input
+          name="mobileNumber"
+          type="text"
+          placeholder="073-1234567"
+          autocomplete="mobile"
+          required
+        />
+
+        <button type="submit">Skapa konto</button>
+      </form>
+    </main>
+  </body>
+</html>
