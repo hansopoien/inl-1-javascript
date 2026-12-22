@@ -15,7 +15,12 @@ const usersData = [
     email: "sven123@mail.com",
     password: "abc001",
     mobileNumber: "073-1234567",
-    enrolledCourses: [0, 5, 2, 7],
+    enrolledCourses: [
+      { courseNumber: 0, remote: false },
+      { courseNumber: 5, remote: false },
+      { courseNumber: 2, remote: true },
+      { courseNumber: 7, remote: true },
+    ],
   },
   {
     name: "Anna",
@@ -27,7 +32,11 @@ const usersData = [
     email: "anna@example.com",
     password: "abc002",
     mobileNumber: "070-0000001",
-    enrolledCourses: [1, 3, 8],
+    enrolledCourses: [
+      { courseNumber: 1, remote: false },
+      { courseNumber: 3, remote: true },
+      { courseNumber: 8, remote: false },
+    ],
   },
   {
     name: "Erik",
@@ -39,7 +48,12 @@ const usersData = [
     email: "erik@example.com",
     password: "abc003",
     mobileNumber: "070-0000002",
-    enrolledCourses: [0, 4, 5, 7],
+    enrolledCourses: [
+      { courseNumber: 0, remote: true },
+      { courseNumber: 4, remote: true },
+      { courseNumber: 5, remote: false },
+      { courseNumber: 7, remote: true },
+    ],
   },
   {
     name: "Maria",
@@ -51,7 +65,10 @@ const usersData = [
     email: "maria@example.com",
     password: "abc004",
     mobileNumber: "070-0000003",
-    enrolledCourses: [2, 9],
+    enrolledCourses: [
+      { courseNumber: 2, remote: true },
+      { courseNumber: 9, remote: true },
+    ],
   },
   {
     name: "Johan",
@@ -63,7 +80,11 @@ const usersData = [
     email: "johan@example.com",
     password: "abc005",
     mobileNumber: "070-0000004",
-    enrolledCourses: [6, 7, 8],
+    enrolledCourses: [
+      { courseNumber: 6, remote: false },
+      { courseNumber: 7, remote: true },
+      { courseNumber: 8, remote: false },
+    ],
   },
   {
     name: "Sara",
@@ -75,7 +96,12 @@ const usersData = [
     email: "sara@example.com",
     password: "abc006",
     mobileNumber: "070-0000005",
-    enrolledCourses: [0, 1, 2, 9],
+    enrolledCourses: [
+      { courseNumber: 0, remote: true },
+      { courseNumber: 1, remote: false },
+      { courseNumber: 2, remote: true },
+      { courseNumber: 9, remote: true },
+    ],
   },
   {
     name: "Karl",
@@ -87,7 +113,10 @@ const usersData = [
     email: "karl@example.com",
     password: "abc007",
     mobileNumber: "070-0000006",
-    enrolledCourses: [3, 4],
+    enrolledCourses: [
+      { courseNumber: 3, remote: false },
+      { courseNumber: 4, remote: true },
+    ],
   },
   {
     name: "Emma",
@@ -99,7 +128,12 @@ const usersData = [
     email: "emma@example.com",
     password: "abc008",
     mobileNumber: "070-0000007",
-    enrolledCourses: [1, 5, 6, 8],
+    enrolledCourses: [
+      { courseNumber: 1, remote: false },
+      { courseNumber: 5, remote: false },
+      { courseNumber: 6, remote: true },
+      { courseNumber: 8, remote: false },
+    ],
   },
   {
     name: "Oskar",
@@ -111,7 +145,10 @@ const usersData = [
     email: "oskar@example.com",
     password: "abc009",
     mobileNumber: "070-0000008",
-    enrolledCourses: [0, 7],
+    enrolledCourses: [
+      { courseNumber: 0, remote: false },
+      { courseNumber: 7, remote: true },
+    ],
   },
   {
     name: "Elin",
@@ -123,7 +160,11 @@ const usersData = [
     email: "elin@example.com",
     password: "abc010",
     mobileNumber: "070-0000009",
-    enrolledCourses: [2, 3, 9],
+    enrolledCourses: [
+      { courseNumber: 2, remote: true },
+      { courseNumber: 3, remote: true },
+      { courseNumber: 9, remote: true },
+    ],
   },
   {
     name: "Nils",
@@ -147,7 +188,11 @@ const usersData = [
     email: "linnea@example.com",
     password: "abc012",
     mobileNumber: "070-0000011",
-    enrolledCourses: [1, 6, 9],
+    enrolledCourses: [
+      { courseNumber: 1, remote: false },
+      { courseNumber: 6, remote: false },
+      { courseNumber: 9, remote: true },
+    ],
   },
   {
     name: "Axel",
@@ -171,7 +216,10 @@ const usersData = [
     email: "maja@example.com",
     password: "abc014",
     mobileNumber: "070-0000013",
-    enrolledCourses: [2, 8],
+    enrolledCourses: [
+      { courseNumber: 2, remote: true },
+      { courseNumber: 8, remote: false },
+    ],
   },
   {
     name: "Hugo",
@@ -183,7 +231,12 @@ const usersData = [
     email: "hugo@example.com",
     password: "abc015",
     mobileNumber: "070-0000014",
-    enrolledCourses: [1, 4, 6, 7],
+    enrolledCourses: [
+      { courseNumber: 1, remote: false },
+      { courseNumber: 4, remote: true },
+      { courseNumber: 6, remote: true },
+      { courseNumber: 7, remote: true },
+    ],
   },
   {
     name: "Alma",
@@ -195,7 +248,11 @@ const usersData = [
     email: "alma@example.com",
     password: "abc016",
     mobileNumber: "070-0000015",
-    enrolledCourses: [0, 2, 9],
+    enrolledCourses: [
+      { courseNumber: 0, remote: true },
+      { courseNumber: 2, remote: true },
+      { courseNumber: 9, remote: true },
+    ],
   },
   {
     name: "Elias",
@@ -207,7 +264,11 @@ const usersData = [
     email: "elias@example.com",
     password: "abc017",
     mobileNumber: "070-0000016",
-    enrolledCourses: [3, 5, 8],
+    enrolledCourses: [
+      { courseNumber: 3, remote: false },
+      { courseNumber: 5, remote: false },
+      { courseNumber: 8, remote: false },
+    ],
   },
   {
     name: "Alice",
@@ -219,7 +280,12 @@ const usersData = [
     email: "alice@example.com",
     password: "abc018",
     mobileNumber: "070-0000017",
-    enrolledCourses: [1, 4, 7, 9],
+    enrolledCourses: [
+      { courseNumber: 1, remote: false },
+      { courseNumber: 4, remote: true },
+      { courseNumber: 7, remote: true },
+      { courseNumber: 9, remote: true },
+    ],
   },
   {
     name: "Viktor",
@@ -231,6 +297,9 @@ const usersData = [
     email: "viktor@example.com",
     password: "abc019",
     mobileNumber: "070-0000018",
-    enrolledCourses: [0, 6],
+    enrolledCourses: [
+      { courseNumber: 0, remote: false },
+      { courseNumber: 6, remote: true },
+    ],
   },
 ];

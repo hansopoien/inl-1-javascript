@@ -1,18 +1,25 @@
 const initApp = () => {
   const courses = JSON.parse(localStorage.getItem("courses") ?? "[]");
-  const courseNumber = parseInt(location.search.split("=")[1]);
+  const courseNumber = parseInt(location.search.split("=")[1], 10);
   const course = courses.find((course) => course.courseNumber === courseNumber);
   const users = JSON.parse(localStorage.getItem("users") ?? "[]");
-  const currentUserEmail = localStorage.getItem("currentUserEmail") ?? "[]";
+  const currentUserEmail = localStorage.getItem("currentUserEmail");
   const user = users.find((user) => user.email === currentUserEmail);
-  const enrolledCourseUsers = users.filter((user) =>
-    user.enrolledCourses?.includes(courseNumber),
-  );
+
+  const findBooking = (user) =>
+    user?.enrolledCourses?.find(
+      (booking) => booking.courseNumber === courseNumber,
+    );
 
   const h2 = document.querySelector("h2");
   const h3 = document.querySelector("h3");
   const buttonClassroom = document.querySelector("#classroom");
   const buttonRemote = document.querySelector("#remote");
+
+  if (!course) {
+    h2.innerText = "Kursen hittades inte.";
+    return;
+  }
 
   const handleList = (id, text) => {
     const li = document.createElement("li");
@@ -20,24 +27,33 @@ const initApp = () => {
     document.querySelector(`#${id}`).appendChild(li);
   };
 
-  const updateUI = () => {
-    const isBooked =
-      user?.enrolledCourses?.includes(course.courseNumber) ?? false;
-
-    h3.hidden = !isBooked && user;
-    h3.innerText = !user
-      ? "Logga in för att boka kursen!"
-      : "Du är bokad på denna kurs!";
-    buttonClassroom.hidden =
-      !user || user.admin || isBooked || course.classRoom === false;
-    buttonRemote.hidden =
-      !user || user.admin || isBooked || course.remote === false;
+  const validateButtonVisibility = (button, canBook, formatAvailable) => {
+    button.hidden = !canBook || !formatAvailable;
   };
 
-  if (!course) {
-    h2.innerText = "Kursen hittades inte.";
-    return;
-  }
+  const updateUI = () => {
+    const canBook = user && !user.admin && !findBooking(user);
+
+    h3.hidden = user && !findBooking(user);
+
+    if (!user) {
+      h3.innerText = "Logga in för att boka kursen!";
+    } else if (findBooking(user)) {
+      const format = findBooking(user).remote ? "på distans" : "i klassrum";
+      h3.innerText = `Du är bokad på denna kurs ${format}.`;
+    }
+
+    validateButtonVisibility(buttonClassroom, canBook, course.classRoom);
+    validateButtonVisibility(buttonRemote, canBook, course.remote);
+  };
+
+  const bookCourse = (remote) => {
+    if (!user || user.admin || findBooking(user)) return;
+
+    user.enrolledCourses.push({ courseNumber: course.courseNumber, remote });
+    localStorage.setItem("users", JSON.stringify(users));
+    updateUI();
+  };
 
   updateUI();
 
@@ -47,21 +63,17 @@ const initApp = () => {
     handleList("course-data", `${key} ${value}`);
   });
 
-  buttonClassroom.addEventListener("click", () => {
-    if (user.enrolledCourses.includes(course.courseNumber)) return;
+  buttonClassroom.addEventListener("click", () => bookCourse(false));
+  buttonRemote.addEventListener("click", () => bookCourse(true));
 
-    user.enrolledCourses.push(course.courseNumber);
-    localStorage.setItem("users", JSON.stringify(users));
-    updateUI();
-  });
-
-  if (user.admin)
-    enrolledCourseUsers.forEach((user) => {
+  if (user?.admin) {
+    users.filter(findBooking).forEach((user) => {
       handleList(
         "enrolled-course-users",
         `${user.name} ${user.email} ${user.mobileNumber} ${user.address.streetAddress} ${user.address.postalCode} ${user.address.city}`,
       );
     });
+  }
 };
 
 document.addEventListener("DOMContentLoaded", initApp);
