@@ -67,12 +67,14 @@ const initApp = () => {
   buttonRemote.addEventListener("click", () => bookCourse(true));
 
   if (user?.admin) {
-    users.filter(findBooking).forEach((user) => {
-      handleList(
-        "enrolled-course-users",
-        `${user.name} ${user.email} ${user.mobileNumber} ${user.address.streetAddress} ${user.address.postalCode} ${user.address.city}`,
-      );
-    });
+    users
+      .filter((user) => findBooking(user))
+      .forEach((user) => {
+        handleList(
+          "enrolled-course-users",
+          `${user.name} ${user.email} ${user.mobileNumber} ${user.address.streetAddress} ${user.address.postalCode} ${user.address.city}`,
+        );
+      });
   }
 };
 
