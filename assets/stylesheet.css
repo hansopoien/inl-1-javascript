@@ -8,19 +8,8 @@ body {
   padding-inline: 1rem;
 }
 
-fieldset {
-  display: flex;
-  width: 100%;
-  box-sizing: border-box;
-  gap: 1rem;
-  align-items: center;
-  border-color: var(--color-border);
-}
-
-fieldset > legend {
-  padding-inline: 1rem;
-  font-size: 1rem;
-  color: var(--color-accent);
+header {
+  margin-bottom: 1rem;
 }
 
 nav > fieldset > a:first-of-type {
@@ -30,12 +19,52 @@ nav > fieldset > a:first-of-type {
   color: var(--color-text);
 }
 
+fieldset {
+  display: flex;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  gap: 1rem;
+  /* align-items: center; */
+  border-color: var(--color-border);
+}
+
+.popular-courses {
+  justify-content: center;
+}
+
+legend {
+  padding-inline: 1rem;
+  font-size: 1rem;
+  color: var(--color-accent);
+}
+
 a {
   color: var(--color-primary);
 }
 
 a:hover {
   cursor: pointer;
+}
+
+h4 {
+  color: var(--color-text);
+}
+
+.container {
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.container > a {
+  padding: 1rem;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 0.5rem;
 }
 
 form > label {
