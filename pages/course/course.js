@@ -70,9 +70,11 @@ const initApp = () => {
     users
       .filter((user) => findBooking(user))
       .forEach((user) => {
+        const booking = findBooking(user);
+        const format = booking.remote ? "Distans" : "Klassrum";
         handleList(
           "enrolled-course-users",
-          `${user.name} ${user.email} ${user.mobileNumber} ${user.address.streetAddress} ${user.address.postalCode} ${user.address.city}`,
+          `${user.name} ${user.email} ${user.mobileNumber} ${user.address.streetAddress} ${user.address.postalCode} ${user.address.city} ${format}`,
         );
       });
   }
