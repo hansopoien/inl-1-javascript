@@ -48,14 +48,17 @@ a:hover {
 
 h4 {
   color: var(--color-text);
+  margin: 0;
 }
 
 .container {
   display: flex;
-  align-self: stretch;
   flex-direction: column;
   justify-content: space-between;
-  align-items: end;
+}
+
+.container > :last-child {
+  align-self: flex-end;
 }
 
 .container > a {
