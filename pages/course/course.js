@@ -11,7 +11,8 @@ const initApp = () => {
 
   const h2 = document.querySelector("h2");
   const h3 = document.querySelector("h3");
-  const button = document.querySelector("button");
+  const buttonClassroom = document.querySelector("#classroom");
+  const buttonRemote = document.querySelector("#remote");
 
   const handleList = (id, text) => {
     const li = document.createElement("li");
@@ -27,7 +28,10 @@ const initApp = () => {
     h3.innerText = !user
       ? "Logga in för att boka kursen!"
       : "Du är bokad på denna kurs!";
-    button.hidden = !user || user.admin || isBooked;
+    buttonClassroom.hidden =
+      !user || user.admin || isBooked || course.classRoom === false;
+    buttonRemote.hidden =
+      !user || user.admin || isBooked || course.remote === false;
   };
 
   if (!course) {
@@ -43,7 +47,7 @@ const initApp = () => {
     handleList("course-data", `${key} ${value}`);
   });
 
-  button.addEventListener("click", () => {
+  buttonClassroom.addEventListener("click", () => {
     if (user.enrolledCourses.includes(course.courseNumber)) return;
 
     user.enrolledCourses.push(course.courseNumber);
