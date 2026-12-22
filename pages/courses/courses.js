@@ -20,7 +20,7 @@ const initApp = () => {
 
     container.classList.add("container");
 
-    startDate.innerText = `Start datum: ${course.startDate}`;
+    startDate.innerText = `Start datum: ${course.startDate ?? "Oklart"}`;
 
     price.innerText = `Kostnad: ${course.price} Pengar`;
 

@@ -32,6 +32,7 @@ const initApp = () => {
       courseNumber: courseNumber,
       durationDays: durationDays,
       price: price,
+      imageUrl: "/assets/images/wireframe-webb.webp",
     });
 
     localStorage.setItem("courses", JSON.stringify(courses));

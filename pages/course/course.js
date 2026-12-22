@@ -63,18 +63,22 @@ const initApp = () => {
   legend.innerText = course.title;
   image.src = course.imageUrl;
   image.alt = course.title;
-  description.innerText = `Info om kursen: ${course.description}`;
+  description.innerText = `Info om kursen: ${course.description ?? "Oklart"}`;
   courseNumberElement.innerText = `Kursnummer: ${course.courseNumber}`;
   durationDays.innerText = `Antal kursdagar: ${course.durationDays}`;
-  startDate.innerText = `Startdatum: ${course.startDate}`;
-  endDate.innerText = `Slutdatum: ${course.endDate}`;
-  course.classRoom
-    ? (classRoom.innerText = `Kursen finns som Klassrum`)
-    : (classRoom.style.display = "none");
-  course.remote
-    ? (remote.innerText = `Kursen finns som distans`)
-    : (remote.style.display = "none");
-  price.innerText = `Kursen kostar ${course.price} pengar!`;
+  startDate.innerText = `Startdatum: ${course.startDate ?? "Oklart"}`;
+  endDate.innerText = `Slutdatum: ${course.endDate ?? "Oklart"}`;
+  price.innerText = `Pris: ${course.price}`;
+
+  classRoom.hidden = course.classRoom === false;
+  classRoom.innerText = course.classRoom
+    ? "Kursen finns som klassrumsundervisning"
+    : "Klassrumsundervisning: Oklart";
+
+  remote.hidden = course.remote === false;
+  remote.innerText = course.remote
+    ? "Kursen finns som distansundervisning"
+    : "Distansundervisning: Oklart";
 
   buttonClassroom.addEventListener("click", () => bookCourse(false));
   buttonRemote.addEventListener("click", () => bookCourse(true));
