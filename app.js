@@ -1,7 +1,11 @@
 const initApp = () => {
-  initializeLocalStorage(coursesData, usersData);
+  if (localStorage.getItem("courses") === null)
+    localStorage.setItem("courses", JSON.stringify(coursesData));
 
-  const courses = getFromStorage("courses");
+  if (localStorage.getItem("users") === null)
+    localStorage.setItem("users", JSON.stringify(usersData));
+
+  const courses = JSON.parse(localStorage.getItem("courses") ?? "[]");
 
   const ul = document.querySelector("ul");
 
