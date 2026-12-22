@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../assets/stylesheet.css" />
+    <script src="login.js" defer></script>
+    <title>WestCoast Education | Login</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <fieldset>
+          <legend>Navigation</legend>
+          <a href="/">WestCoast Education</a>
+          <a href="/pages/courses/courses.html">Alla kurser</a>
+          <a href="/pages/login/login.html">Mina sidor</a>
+          <a href="/pages/admin/admin.html">Admin</a>
+        </fieldset>
+      </nav>
+    </header>
+    <main>
+      <h2></h2>
+      <form action="">
+        <label>Email</label>
+        <input
+          name="email"
+          type="email"
+          placeholder="hej"
+          autocomplete="email"
+        />
+        <label>Lösenord</label>
+        <input
+          name="password"
+          type="password"
+          placeholder="Lösenord"
+          autocomplete="current-password"
+        />
+        <button id="login" type="submit">Logga in</button>
+      </form>
+      <button id="logout">Logga ut</button>
+      <a id="new-account" href="../newAccount/newAccount.html"
+        >Skapa nytt konto</a
+      >
+    </main>
+  </body>
+</html>
