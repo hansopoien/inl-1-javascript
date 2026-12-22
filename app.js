@@ -7,8 +7,7 @@ const initApp = () => {
 
   const courses = JSON.parse(localStorage.getItem("courses") ?? "[]");
 
-  // const ul = document.querySelector("ul");
-  const fieldset = document.querySelector(".popular-courses");
+  const fieldset = document.querySelector(".section-courses");
 
   courses.forEach((course) => {
     if (course.popular) {

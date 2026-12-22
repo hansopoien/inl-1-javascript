@@ -1,4 +1,15 @@
 const initApp = () => {
+  const currentUserEmail = localStorage.getItem("currentUserEmail");
+  const users = JSON.parse(localStorage.getItem("users") ?? "[]");
+  const user = users.find((user) => user.email === currentUserEmail);
+
+  if (!currentUserEmail || user?.admin !== true) {
+    document.querySelector("h3").hidden = false;
+    return;
+  }
+
+  document.querySelector("main").hidden = false;
+
   const form = document.querySelector("form");
 
   form.addEventListener("submit", (event) => {

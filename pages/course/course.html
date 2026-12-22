@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="../../assets/stylesheet.css" />
-    <script src="../../utils/functions.js" defer></script>
     <script src="./course.js" defer></script>
     <title>WestCoast Education | Kurs</title>
   </head>
@@ -16,17 +15,32 @@
           <a href="/">WestCoast Education</a>
           <a href="/pages/courses/courses.html">Alla kurser</a>
           <a href="/pages/login/login.html">Mina sidor</a>
-          <a href="/pages/login/login.html">Admin</a>
+          <a href="/pages/admin/admin.html">Admin</a>
         </fieldset>
       </nav>
     </header>
     <main>
-      <h2></h2>
-      <h3 hidden></h3>
-      <ul id="course-data"></ul>
-      <button id="classroom" hidden>Boka kurs klassrum</button>
-      <button id="remote" hidden>Boka kurs distans</button>
-      <ul id="enrolled-course-users"></ul>
+      <fieldset>
+        <legend></legend>
+        <img width="200" height="200" />
+        <div class="container">
+          <h3 hidden></h3>
+          <p id="description"></p>
+          <p id="course-number"></p>
+          <p id="duration-days"></p>
+          <p id="start-date"></p>
+          <p id="end-date"></p>
+          <p id="class-room"></p>
+          <p id="remote"></p>
+          <p id="price"></p>
+          <button id="button-class-room" hidden>Boka kurs klassrum</button>
+          <button id="button-remote" hidden>Boka kurs distans</button>
+        </div>
+      </fieldset>
+      <fieldset id="fieldset-admin" hidden>
+        <legend>Registrerade kursdeltagare</legend>
+        <ul id="enrolled-course-users"></ul>
+      </fieldset>
     </main>
   </body>
 </html>

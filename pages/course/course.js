@@ -11,21 +11,24 @@ const initApp = () => {
       (booking) => booking.courseNumber === courseNumber,
     );
 
-  const h2 = document.querySelector("h2");
+  const legend = document.querySelector("main legend");
+  const image = document.querySelector("img");
   const h3 = document.querySelector("h3");
-  const buttonClassroom = document.querySelector("#classroom");
-  const buttonRemote = document.querySelector("#remote");
+  const courseNumberElement = document.querySelector("#course-number");
+  const durationDays = document.querySelector("#duration-days");
+  const startDate = document.querySelector("#start-date");
+  const endDate = document.querySelector("#end-date");
+  const classRoom = document.querySelector("#class-room");
+  const remote = document.querySelector("#remote");
+  const price = document.querySelector("#price");
+  const description = document.querySelector("#description");
+  const buttonClassroom = document.querySelector("#button-class-room");
+  const buttonRemote = document.querySelector("#button-remote");
 
   if (!course) {
-    h2.innerText = "Kursen hittades inte.";
+    legend.innerText = "--- Kursen hittades inte. ---";
     return;
   }
-
-  const handleList = (id, text) => {
-    const li = document.createElement("li");
-    li.innerText = text;
-    document.querySelector(`#${id}`).appendChild(li);
-  };
 
   const validateButtonVisibility = (button, canBook, formatAvailable) => {
     button.hidden = !canBook || !formatAvailable;
@@ -57,25 +60,36 @@ const initApp = () => {
 
   updateUI();
 
-  h2.innerText = `Här har du kursen: ${course.title}!`;
-
-  Object.entries(course).forEach(([key, value]) => {
-    handleList("course-data", `${key} ${value}`);
-  });
+  legend.innerText = course.title;
+  image.src = course.imageUrl;
+  image.alt = course.title;
+  description.innerText = `Info om kursen: ${course.description}`;
+  courseNumberElement.innerText = `Kursnummer: ${course.courseNumber}`;
+  durationDays.innerText = `Antal kursdagar: ${course.durationDays}`;
+  startDate.innerText = `Startdatum: ${course.startDate}`;
+  endDate.innerText = `Slutdatum: ${course.endDate}`;
+  course.classRoom
+    ? (classRoom.innerText = `Kursen finns som Klassrum`)
+    : (classRoom.style.display = "none");
+  course.remote
+    ? (remote.innerText = `Kursen finns som distans`)
+    : (remote.style.display = "none");
+  price.innerText = `Kursen kostar ${course.price} pengar!`;
 
   buttonClassroom.addEventListener("click", () => bookCourse(false));
   buttonRemote.addEventListener("click", () => bookCourse(true));
 
   if (user?.admin) {
+    document.querySelector("#fieldset-admin").hidden = false;
+
     users
       .filter((user) => findBooking(user))
       .forEach((user) => {
         const booking = findBooking(user);
         const format = booking.remote ? "Distans" : "Klassrum";
-        handleList(
-          "enrolled-course-users",
-          `${user.name} ${user.email} ${user.mobileNumber} ${user.address.streetAddress} ${user.address.postalCode} ${user.address.city} ${format}`,
-        );
+        const li = document.createElement("li");
+        li.innerText = `Namn: ${user.name}. Email: ${user.email}. Mobilnummer: ${user.mobileNumber}. Adress: ${user.address.streetAddress} ${user.address.postalCode} ${user.address.city}. Klasstyp: ${format}.`;
+        document.querySelector("#enrolled-course-users").appendChild(li);
       });
   }
 };
